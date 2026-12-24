@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smartest Nation — Quiz a Random Stranger for Your Country</title>
+  <meta name="description" content="Get paired with a random rival somewhere in the world for five rapid-fire general knowledge questions. Every answer counts toward your country's global Elo rating." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="brand-btn" class="brand" aria-label="Smartest Nation Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8"></path>
+            <path d="M3.6 15h16.8"></path>
+            <path d="M12 3a13 13 0 0 1 0 18"></path>
+            <path d="M12 3a13 13 0 0 0 0 18"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Smartest Nation</span>
+          <span class="brand-sub">Global Trivia Duel</span>
+        </span>
+      </button>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <button data-nav="play" class="nav-btn">Play</button>
+        <button data-nav="rankings" class="nav-btn">Rankings</button>
+        <button data-nav="stats" class="nav-btn">My Stats</button>
+        <button data-nav="rules" class="nav-btn">How It Works</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button id="open-country-picker" class="player-pill" aria-label="Change your country">
+          <span id="header-flag" class="pill-flag" aria-hidden="true"></span>
+          <span id="header-country-code" class="pill-code"></span>
+          <span class="pill-divider"></span>
+          <span id="header-elo" class="pill-elo">1200</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" aria-label="Mobile navigation">
+      <button data-nav="play" class="nav-btn-mobile">Play</button>
+      <button data-nav="rankings" class="nav-btn-mobile">Rankings</button>
+      <button data-nav="stats" class="nav-btn-mobile">My Stats</button>
+      <button data-nav="rules" class="nav-btn-mobile">How It Works</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME / ARENA -->
+    <section id="view-play" class="view">
+      <div class="home-grid">
+        <div class="home-left">
+          <div class="hero-copy">
+            <h1>Which country is smartest?</h1>
+            <p class="hero-lead">
+              Get paired with a random rival somewhere in the world. Five general knowledge questions. Every answer counts toward your country's global Elo rating.
+            </p>
+          </div>
+
+          <div class="card setup-card">
+            <div class="representing-row">
+              <div class="representing-info">
+                <div id="setup-flag-box" class="flag-avatar"></div>
+                <div>
+                  <span class="micro-label">Representing</span>
+                  <div id="setup-country-name" class="country-display"></div>
+                </div>
+              </div>
+              <button id="change-country-btn" class="btn btn-outline btn-sm">Change country</button>
+            </div>
+
+            <div class="field-group">
+              <div class="field-header">
+                <span class="section-label">Category</span>
+                <span id="category-hint" class="muted-text">Mixed global trivia</span>
+              </div>
+              <div id="category-grid" class="category-grid"></div>
+            </div>
+
+            <div class="diff-row">
+              <div class="segmented" role="group" aria-label="Difficulty">
+                <button data-diff="standard" class="seg-btn">Standard</button>
+                <button data-diff="hard" class="seg-btn">Hard</button>
+              </div>
+              <span id="diff-note" class="muted-text">Balanced 5-question duel · 12s each</span>
+            </div>
+
+            <button id="play-btn" class="btn btn-primary btn-lg btn-block">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>Play a Stranger</span>
+            </button>
+
+            <p class="disclaimer">
+              No sign-up needed. Demo mode uses calibrated simulated rivals until connected to a live WebSocket backend.
+            </p>
+          </div>
+        </div>
+
+        <aside class="home-right">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2>Global Top 5</h2>
+                <p class="muted-text">Season rating · 1500 baseline</p>
+              </div>
+              <button data-goto="rankings" class="text-link">View all →</button>
+            </div>
+            <div id="home-top5" class="top5-list"></div>
+            <div id="home-my-rank" class="my-rank-footer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row compact">
+              <h2>Your Run</h2>
+              <button data-goto="stats" class="text-link">Full stats →</button>
+            </div>
+            <div class="snap-grid">
+              <div class="snap-box">
+                <span class="micro-label">Rating</span>
+                <strong id="snap-elo" class="mono">1200</strong>
+              </div>
+              <div class="snap-box">
+                <span class="micro-label">Games</span>
+                <strong id="snap-games" class="mono">0</strong>
+              </div>
+              <div class="snap-box">
+                <span class="micro-label">Streak</span>
+                <strong id="snap-streak" class="mono">0</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MATCHMAKING -->
+    <section id="view-matchmaking" class="view hidden">
+      <div class="card matchmaking-card">
+        <div>
+          <p id="mm-status" class="section-label">Pairing with a stranger...</p>
+          <p id="mm-category" class="mm-cat"></p>
+        </div>
+        <div class="vs-row">
+          <div class="vs-player">
+            <div id="mm-you-flag" class="vs-flag"></div>
+            <div id="mm-you-country" class="vs-name"></div>
+            <div id="mm-you-sub" class="mono muted-text"></div>
+          </div>
+          <span class="vs-badge">VS</span>
+          <div class="vs-player">
+            <div id="mm-opp-flag" class="vs-flag pulse-soft"></div>
+            <div id="mm-opp-country" class="vs-name">Scanning...</div>
+            <div id="mm-opp-sub" class="mono muted-text">---</div>
+          </div>
+        </div>
+        <p id="mm-stakes" class="muted-text min-h-line"></p>
+      </div>
+    </section>
+
+    <!-- ACTIVE DUEL -->
+    <section id="view-duel" class="view hidden">
+      <div class="duel-wrap">
+        <div class="card scoreboard-card">
+          <div class="scoreboard-row">
+            <div class="sb-side">
+              <span id="duel-you-flag" class="sb-flag"></span>
+              <div class="sb-meta">
+                <div id="duel-you-name" class="sb-name"></div>
+                <div id="duel-you-status" class="muted-text">Ready</div>
+              </div>
+              <span id="duel-you-score" class="sb-score mono">0</span>
+            </div>
+
+            <div class="round-box">
+              <div id="duel-round-label" class="mono round-num">1 / 5</div>
+              <div id="duel-timer-text" class="mono muted-text">12.0s</div>
+            </div>
+
+            <div class="sb-side sb-opp">
+              <span id="duel-opp-flag" class="sb-flag"></span>
+              <div class="sb-meta">
+                <div id="duel-opp-name" class="sb-name"></div>
+                <div id="duel-opp-status" class="muted-text">Thinking...</div>
+              </div>
+              <span id="duel-opp-score" class="sb-score mono">0</span>
+            </div>
+          </div>
+
+          <div class="timer-track">
+            <div id="duel-timer-bar" class="timer-fill"></div>
+          </div>
+          <div id="duel-pips" class="pips-row"></div>
+        </div>
+
+        <div class="card question-card">
+          <div class="q-meta-row">
+            <span id="duel-q-category" class="section-label"></span>
+            <span id="duel-q-diff" class="tag"></span>
+          </div>
+          <div id="duel-q-visual" class="q-visual hidden"></div>
+          <h2 id="duel-q-text" class="q-text"></h2>
+          <div id="duel-options" class="options-grid"></div>
+          <div id="duel-feedback" class="q-feedback hidden">
+            <div id="duel-feedback-text"></div>
+            <button id="duel-next-btn" class="btn btn-primary btn-sm">Next →</button>
+          </div>
+        </div>
+
+        <div class="duel-footer">
+          <span class="muted-text">Shortcuts: press <kbd>1</kbd>–<kbd>4</kbd> to answer fast</span>
+          <button id="forfeit-btn" class="text-btn danger-hover">Leave match</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="view-result" class="view hidden">
+      <div class="result-wrap">
+        <div class="card result-card">
+          <div class="result-head">
+            <span id="res-outcome-badge" class="outcome-pill"></span>
+            <h2 id="res-headline" class="result-title"></h2>
+            <p id="res-sub" class="muted-text"></p>
+          </div>
+
+          <div class="result-score-grid">
+            <div class="rs-side">
+              <div id="res-you-flag" class="rs-flag"></div>
+              <div id="res-you-name" class="rs-name"></div>
+              <div id="res-you-score" class="rs-score mono"></div>
+            </div>
+            <div class="rs-center">
+              <span class="micro-label">Final</span>
+              <span id="res-avg-speed" class="mono muted-text"></span>
+            </div>
+            <div class="rs-side">
+              <div id="res-opp-flag" class="rs-flag"></div>
+              <div id="res-opp-name" class="rs-name"></div>
+              <div id="res-opp-score" class="rs-score mono"></div>
+            </div>
+          </div>
+
+          <div class="elo-impact-grid">
+            <div class="elo-box">
+              <div>
+                <div class="micro-label">Your Rating</div>
+                <div id="res-you-elo" class="elo-val mono"></div>
+              </div>
+              <span id="res-you-delta" class="delta-badge mono"></span>
+            </div>
+            <div class="elo-box">
+              <div>
+                <div id="res-country-label" class="micro-label">Country Rating</div>
+                <div id="res-country-elo" class="elo-val mono"></div>
+              </div>
+              <span id="res-country-delta" class="delta-badge mono"></span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="res-play-again" class="btn btn-primary btn-lg flex-1">Play Another Stranger</button>
+            <button id="res-share" class="btn btn-secondary btn-lg">Share Result</button>
+            <button id="res-home" class="btn btn-outline btn-lg">Home</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row compact">
+            <h3>Match Breakdown</h3>
+            <span class="muted-text">Report any questionable question</span>
+          </div>
+          <div id="res-breakdown" class="breakdown-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKINGS -->
+    <section id="view-rankings" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>Global Rankings</h1>
+          <p id="rank-subtitle" class="muted-text"></p>
+        </div>
+        <div class="segmented" role="group" aria-label="Timeframe">
+          <button data-tf="season" class="tf-btn">Season</button>
+          <button data-tf="weekly" class="tf-btn">Weekly</button>
+          <button data-tf="alltime" class="tf-btn">All-Time</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input id="rank-search" type="search" class="input" placeholder="Search country..." aria-label="Search country" />
+        <select id="rank-category" class="select" aria-label="Filter category">
+          <option value="all">All Categories</option>
+          <option value="general">General</option>
+          <option value="capitals">Capitals</option>
+          <option value="flags">Flags</option>
+          <option value="science">Science</option>
+          <option value="history">History</option>
+          <option value="sports">Sports</option>
+          <option value="math">Math</option>
+        </select>
+      </div>
+
+      <div id="rank-pinned-you" class="card pinned-rank"></div>
+
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Country</th>
+                <th class="text-right">Rating</th>
+                <th class="text-right hide-sm">Accuracy</th>
+                <th class="text-right hide-md">Games</th>
+                <th class="text-right">Trend</th>
+              </tr>
+            </thead>
+            <tbody id="rank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY STATS -->
+    <section id="view-stats" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>My Stats</h1>
+          <p class="muted-text">Personal rating, streaks, and matchup breakdown (saved in localStorage).</p>
+        </div>
+        <button id="reset-stats-btn" class="btn btn-outline btn-sm">Reset local data</button>
+      </div>
+
+      <div id="stats-kpi-grid" class="kpi-grid"></div>
+
+      <div class="stats-mid-grid">
+        <div class="card">
+          <div class="card-header-row compact">
+            <h2>Rating Progression</h2>
+            <span id="spark-range" class="mono muted-text">Starts at 1200</span>
+          </div>
+          <div id="stats-sparkline" class="sparkline-box"></div>
+        </div>
+        <div class="card">
+          <h2 class="mb-sm">Matchup Insights</h2>
+          <div id="stats-matchups" class="insights-list"></div>
+          <div class="last10-block">
+            <span class="micro-label">Last 10 Matches</span>
+            <div id="stats-last10" class="last10-strip"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="mb-sm">Recent Matches</h2>
+        <div id="stats-history" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="view-rules" class="view hidden">
+      <div class="rules-wrap">
+        <div class="page-head">
+          <div>
+            <h1>How Smartest Nation Works</h1>
+            <p class="muted-text">Simple rules, chess-style Elo math, and a clear path to live multiplayer.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="card">
+            <h2>Your Personal Rating</h2>
+            <p class="rule-text">Every player starts at <strong>1200</strong>. Beating a stronger rival earns more points than beating a weaker one. Your first 20 games use K=40 to place you fast; after that matches use K=16. Every win always awards at least +1 point.</p>
+          </article>
+          <article class="card">
+            <h2>Country Rankings</h2>
+            <p class="rule-text">Every duel between players from two different countries updates both nations on an Elo scale centered around <strong>1500</strong>, with minimum game thresholds so a short lucky run cannot top the board.</p>
+          </article>
+          <article class="card">
+            <h2>Seasons & Thresholds</h2>
+            <ul class="rule-list">
+              <li><strong>Weekly:</strong> resets every Monday (min 100 games)</li>
+              <li><strong>Season:</strong> calendar month (min 300 games)</li>
+              <li><strong>All-Time:</strong> never resets (min 1,000 games)</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Connecting Live Multiplayer</h2>
+            <p class="rule-text">Replace the simulated opponent timer in <code>app.js</code> with a WebSocket room server (Node + Socket.io, PartyKit, or Supabase Realtime) and move question verification &amp; Elo writes to Postgres.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Smartest Nation · Built with Vanilla HTML, CSS &amp; JS</span>
+      <span id="reported-count">0 questions flagged locally</span>
+    </div>
+  </footer>
+
+  <!-- Country Modal -->
+  <div id="country-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">Choose your country</h2>
+        <button id="close-country-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-search">
+        <input id="country-search-input" type="search" class="input" placeholder="Search country or code (e.g. Nigeria, NG)..." />
+      </div>
+      <div id="country-list" class="country-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
