@@ -37,6 +37,13 @@
       </nav>
 
       <div class="header-actions">
+        <button id="mute-toggle" class="icon-btn" aria-label="Toggle sound effects" title="Toggle sound">
+          <svg id="mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
         <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
           <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -73,6 +80,17 @@
           </div>
 
           <div class="card setup-card">
+            <div class="mode-bar">
+              <div class="mode-pills" role="group" aria-label="Match mode">
+                <button data-mode="solo" class="mode-btn">Solo Rivals</button>
+                <button data-mode="live" class="mode-btn">
+                  <span id="live-status-dot" class="live-dot" aria-hidden="true"></span>
+                  <span>Live Online</span>
+                </button>
+              </div>
+              <button id="open-live-setup" class="live-setup-link">Configure live server</button>
+            </div>
+
             <div class="representing-row">
               <div class="representing-info">
                 <div id="setup-flag-box" class="flag-avatar"></div>
@@ -104,11 +122,11 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
-              <span>Play a Stranger</span>
+              <span id="play-btn-label">Play a Stranger</span>
             </button>
 
-            <p class="disclaimer">
-              No sign-up needed. Demo mode uses calibrated simulated rivals until connected to a live WebSocket backend.
+            <p id="mode-disclaimer" class="disclaimer">
+              No sign-up needed. 156 African &amp; global trivia questions with instant sound effects.
             </p>
           </div>
         </div>
@@ -171,6 +189,7 @@
           </div>
         </div>
         <p id="mm-stakes" class="muted-text min-h-line"></p>
+        <button id="mm-cancel-btn" class="btn btn-outline btn-sm" style="align-self:center;">Cancel search</button>
       </div>
     </section>
 
@@ -433,9 +452,47 @@
     </div>
   </div>
 
+  <!-- Live Multiplayer Setup Modal -->
+  <div id="live-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="live-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="live-modal-title">Live Multiplayer Setup (Supabase)</h2>
+        <button id="close-live-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="setup-body">
+        <p class="muted-text">Connect a free Supabase project to match with real players worldwide and save live Elo standings in Postgres.</p>
+        <ol class="setup-steps">
+          <li>Create a free project at <strong>supabase.com</strong>.</li>
+          <li>Paste <code>supabase/schema.sql</code> into <strong>SQL Editor → Run</strong>.</li>
+          <li>Copy your <strong>Project URL</strong> and <strong>anon public key</strong> below.</li>
+        </ol>
+        <div class="form-field">
+          <label for="sb-url-input">Supabase Project URL</label>
+          <input id="sb-url-input" type="url" class="input" placeholder="https://xyzcompany.supabase.co" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="sb-key-input">Supabase anon public key</label>
+          <input id="sb-key-input" type="password" class="input" placeholder="eyJhbGciOi..." autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="player-handle-input">Your Live Display Name</label>
+          <input id="player-handle-input" type="text" maxlength="20" class="input" placeholder="e.g. NaijaChamp" />
+        </div>
+        <div class="modal-actions">
+          <button id="save-live-btn" class="btn btn-primary btn-sm flex-1">Save &amp; Connect</button>
+          <button id="clear-live-btn" class="btn btn-outline btn-sm">Disconnect</button>
+        </div>
+        <p id="live-setup-status" class="muted-text" style="min-height:18px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="sound.js"></script>
+  <script src="multiplayer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
